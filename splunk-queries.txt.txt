@@ -1,0 +1,32 @@
+# Windows Event Log Analysis - Splunk Queries
+
+# Failed logons
+index=windows10 EventCode=4625
+
+# Failed logons by source
+index=windows10 EventCode=4625 | stats count by Source_Network_Address
+
+# Failed logons by account
+index=windows10 EventCode=4625 | stats count by Account_Name
+
+# Failed logons by logon type
+index=windows10 EventCode=4625 | stats count by Logon_Type
+
+# Successful logons
+index=windows10 EventCode=4624
+
+# Successful logons by account
+index=windows10 EventCode=4624 | stats count by Account_Name
+
+# Process creation
+index=windows10 EventCode=4688
+
+# Process creation by parent
+index=windows10 EventCode=4688 | stats count by Creator_Process_Name
+
+# Authentication timeline
+index=windows10 (EventCode=4624 OR EventCode=4625)
+| timechart count by EventCode
+
+# Process creation timeline
+index=windows10 EventCode=4688 | timechart count
